@@ -15,6 +15,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   majorVersion: 1,
 
   packageManager: NodePackageManager.PNPM,
+  pnpmVersion: "10.34.9",
   workflowNodeVersion: "24",
   workflowPackageCache: true,
 

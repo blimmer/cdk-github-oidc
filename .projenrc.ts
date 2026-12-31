@@ -1,6 +1,6 @@
 import { ProjenStruct, Struct } from "@mrgrain/jsii-struct-builder";
 import { awscdk, JsonPatch, ReleasableCommits } from "projen";
-import { GithubCredentials } from "projen/lib/github";
+import { GithubCredentials, PullRequestLintTrigger } from "projen/lib/github";
 import { NodePackageManager, NpmAccess, ProseWrap, UpgradeDependenciesSchedule } from "projen/lib/javascript";
 
 const project = new awscdk.AwsCdkConstructLibrary({
@@ -20,6 +20,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
 
   githubOptions: {
     projenCredentials: GithubCredentials.fromApp(),
+    pullRequestLintOptions: { trigger: PullRequestLintTrigger.PULL_REQUEST },
   },
 
   autoApproveUpgrades: true,
@@ -29,6 +30,9 @@ const project = new awscdk.AwsCdkConstructLibrary({
   },
 
   projenrcTs: true,
+  pnpmVersion: "10.34.9",
+  jsiiVersion: "~6.0.0",
+  typescriptVersion: "~6.0.0",
 
   // Release
   releasableCommits: ReleasableCommits.featuresAndFixes(), // don't release "chore" commits
@@ -75,5 +79,9 @@ project.github?.tryFindWorkflow("release")?.file?.patch(
 new ProjenStruct(project, { name: "RoleProps", filePath: "src/generated/IamRoleProps.ts" }).mixin(
   Struct.fromFqn("aws-cdk-lib.aws_iam.RoleProps").omit("assumedBy").withoutDeprecated(),
 );
+
+project.github
+  ?.tryFindWorkflow("auto-approve")
+  ?.file?.patch(JsonPatch.move("/on/pull_request_target", "/on/pull_request"));
 
 project.synth();

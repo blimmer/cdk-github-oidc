@@ -4,7 +4,7 @@
 
 ### GithubActionsIdentityProvider <a name="GithubActionsIdentityProvider" id="@blimmer/cdk-github-oidc.GithubActionsIdentityProvider"></a>
 
-- *Implements:* <a href="#@blimmer/cdk-github-oidc.IGithubActionsIdentityProvider">IGithubActionsIdentityProvider</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.IInspectable, <a href="#@blimmer/cdk-github-oidc.IGithubActionsIdentityProvider">IGithubActionsIdentityProvider</a>
 
 This construct creates an ODIC provider to allow AWS access from Github Actions workflows.
 
@@ -801,6 +801,8 @@ public readonly issuer: string;
 ---
 
 ### GithubActionsRole <a name="GithubActionsRole" id="@blimmer/cdk-github-oidc.GithubActionsRole"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.IResource, aws-cdk-lib.aws_iam.IRole, aws-cdk-lib.aws_iam.IGrantable, aws-cdk-lib.aws_iam.IPrincipal, aws-cdk-lib.aws_iam.IIdentity
 
 A role that can be assumed by Github Actions via OIDC.
 
